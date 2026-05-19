@@ -36,5 +36,5 @@ slides/
 Thumbs.db
 desktop.ini
 
-# 템플릿 원본 (용량 크므로 필요 시 LFS 사용)
-# 기본1.pptx
+# 템플릿 원본
+# 기본1.pptx  ← 추적 중 (git에 포함)
