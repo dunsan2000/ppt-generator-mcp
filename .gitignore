@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# 환경 변수
+.env
+.env.local
+*.env
+
+# 캐시
+plugin/cache/*.json
+
+# 생성 결과물
+plugin/tests/output_*.pptx
+plugin/tests/sample_data.xlsx
+slides/
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 템플릿 원본 (용량 크므로 필요 시 LFS 사용)
+# 기본1.pptx

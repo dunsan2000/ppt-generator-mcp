@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ppt-generator": {
+      "command": "python",
+      "args": ["C:/study/pptx/plugin/server.py"],
+      "env": {
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}
