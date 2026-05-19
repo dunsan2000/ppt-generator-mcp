@@ -1,117 +1,151 @@
-# PPT Generator — Claude Code MCP Plugin
+# 📊 PPT 자동 생성기
 
-Excel / Word / PDF 파일을 입력받아 **회사 템플릿 디자인을 엄격하게 유지**하면서 PPT를 자동 생성하는 Claude Code MCP 플러그인입니다.
+> 엑셀·워드·PDF 파일을 넣으면, 회사 PPT 디자인 그대로 발표 자료를 자동으로 만들어주는 도구예요.
 
-## 특징
+---
 
-- 색상·폰트·레이아웃·로고 위치 **1픽셀도 변경 없음**
-- Excel (`.xlsx`), Word (`.docx`), PDF (`.pdf`) 입력 지원
-- Claude API 기반 에이전트 팀이 콘텐츠를 분석해 최적 슬라이드 배치 결정
-- Claude Code에서 자연어로 바로 호출 가능
+## 이게 뭔가요?
 
-## 에이전트 팀 구조
+보고서를 PPT로 만들 때 이런 경험 있으시죠?
+
+- 엑셀 데이터를 PPT에 하나하나 복사·붙여넣기
+- 회사 템플릿 디자인이 흐트러져서 다시 맞추기
+- 같은 작업을 매번 반복…
+
+**이 도구는 그 과정을 자동으로 처리해줍니다.**  
+엑셀(또는 워드·PDF) 파일만 주면, AI가 내용을 읽고 회사 PPT 양식에 맞게 슬라이드를 만들어줍니다.  
+색상·폰트·로고 위치는 원본 템플릿과 **완전히 동일**하게 유지됩니다.
+
+---
+
+## 어떻게 작동하나요?
+
+내부적으로 4명의 AI 직원이 팀으로 일합니다.
 
 ```
-사용자 요청
+📥 파일 입력
     │
     ▼
-Orchestrator          ← 전체 파이프라인 지휘 (Claude API agentic loop)
-    ├── ContentAnalyst    ← 입력 파일 파싱 (Excel/Word/PDF)
-    ├── SlideArchitect    ← 슬라이드 배치 계획 수립 (Claude API)
-    └── PPTBuilderAgent   ← 템플릿 XML 복제 + 콘텐츠 주입
+🧑‍💼 팀장 (Orchestrator)   ← 전체 흐름을 지휘해요
+    │
+    ├── 📖 자료 분석가      ← 파일 내용을 읽고 정리해요
+    ├── 🎨 슬라이드 설계사  ← 어떤 순서로 몇 장 만들지 계획해요
+    └── 🔨 PPT 제작자      ← 실제로 PPT 파일을 만들어요
+    │
+    ▼
+📤 완성된 PPT 파일
 ```
 
-## 설치
+---
 
-### 1. 의존성 설치
+## 지원하는 파일 형식
 
-```bash
+| 입력 | 출력 |
+|------|------|
+| 엑셀 (`.xlsx`) | PPT (`.pptx`) |
+| 워드 (`.docx`) | |
+| PDF (`.pdf`) | |
+
+---
+
+## 설치 방법 (처음 한 번만)
+
+### 1단계 — Python 설치 확인
+
+이 도구는 Python이라는 프로그램 위에서 돌아가요.  
+설치 여부를 확인하려면 **윈도우 검색창**에 `cmd`를 입력해 명령 프롬프트를 열고 아래를 입력하세요.
+
+```
+python --version
+```
+
+숫자가 나오면 설치된 거예요. 아무것도 안 나오면 [python.org](https://www.python.org/downloads/)에서 설치하세요.
+
+---
+
+### 2단계 — 이 프로젝트 내려받기
+
+초록색 **`< > Code`** 버튼을 클릭 → **`Download ZIP`** 선택 → 압축 풀기
+
+---
+
+### 3단계 — 필요한 라이브러리 설치
+
+압축 푼 폴더 안에서 명령 프롬프트를 열고 아래를 입력하세요.
+
+```
 pip install -r plugin/requirements.txt
 ```
 
-### 2. 환경 변수 설정
+설치가 완료될 때까지 잠깐 기다리세요.
 
-```bash
-# Windows
-set ANTHROPIC_API_KEY=sk-ant-...
+---
 
-# macOS / Linux
-export ANTHROPIC_API_KEY=sk-ant-...
-```
+### 4단계 — AI 열쇠(API 키) 설정
 
-### 3. 템플릿 파일 배치
+이 도구는 Anthropic의 Claude AI를 사용해요.  
+사용하려면 **API 키**가 필요합니다.
 
-`기본1.pptx` 파일을 프로젝트 루트(`C:\study\pptx\`)에 위치시킵니다.
-
-### 4. Claude Code에 MCP 서버 등록
-
-프로젝트 루트의 `.mcp.json`이 자동으로 인식됩니다.  
-Claude Code를 이 폴더에서 열면 `ppt-generator` 서버가 자동 연결됩니다.
-
-## 사용법
-
-### Claude Code에서 자연어로 호출
+1. [console.anthropic.com](https://console.anthropic.com) 에서 회원가입
+2. API 키 발급 (`sk-ant-...` 형태)
+3. 명령 프롬프트에 아래 입력 (키 값은 본인 것으로 교체)
 
 ```
-sales_data.xlsx 읽어서 회사 템플릿으로 PPT 만들어줘 → output/report.pptx
+set ANTHROPIC_API_KEY=sk-ant-여기에본인키입력
 ```
 
-### MCP 도구 직접 호출
+---
 
-| 도구 | 설명 |
+### 5단계 — 템플릿 파일 확인
+
+이 레포에 포함된 `기본1.pptx` 가 디자인 기준 파일이에요.  
+이 파일의 디자인(색상·폰트·로고)을 기준으로 PPT가 만들어집니다.
+
+---
+
+## 사용 방법
+
+### Claude Code에서 사용하기 (권장)
+
+Claude Code 앱에서 이 폴더를 열면 자동으로 PPT 생성 기능이 활성화됩니다.  
+그냥 채팅창에 이렇게 입력하면 돼요.
+
+> "sales_data.xlsx 읽어서 PPT 만들어줘. 저장은 output/report.pptx로."
+
+> "2024_실적.xlsx 보고서 PPT로 만들어줘. 표지에 '2024 연간 보고서' 넣어줘."
+
+---
+
+## 슬라이드 종류
+
+AI가 내용에 따라 자동으로 적절한 슬라이드를 골라줍니다.
+
+| 종류 | 설명 |
 |------|------|
-| `generate_presentation` | 메인 생성 도구 |
-| `list_slide_layouts` | 템플릿 레이아웃 목록 조회 |
-| `analyze_input_file` | 입력 파일 구조 미리보기 |
+| 표지 | 발표 제목과 부제목 |
+| 내용 | 글머리 기호 텍스트 슬라이드 |
+| 표 | 엑셀 데이터를 표로 정리 |
+| 이미지 | 그림·도형 위주 슬라이드 |
+| 마무리 | 감사합니다 / Q&A 슬라이드 |
 
-#### `generate_presentation` 파라미터
+---
 
-| 파라미터 | 필수 | 설명 |
-|----------|------|------|
-| `input_file` | ✅ | 입력 파일 경로 (xlsx/docx/pdf) |
-| `output_path` | ✅ | 출력 PPTX 경로 |
-| `title` | | 프레젠테이션 제목 (생략 시 파일에서 추출) |
-| `instructions` | | 추가 지시사항 (예: "표지에 날짜 포함") |
+## 자주 묻는 질문
 
-## 프로젝트 구조
+**Q. 디자인이 바뀌지 않나요?**  
+A. 네, 색상·폰트·로고 위치는 `기본1.pptx` 원본과 완전히 동일하게 유지됩니다.
 
-```
-.
-├── .mcp.json                  # Claude Code MCP 서버 설정
-├── .gitignore
-├── README.md
-├── classify_slides.py         # 템플릿 슬라이드 분류 유틸
-└── plugin/
-    ├── server.py              # MCP 서버 진입점 (FastMCP)
-    ├── requirements.txt
-    ├── agents/
-    │   ├── orchestrator.py    # 오케스트레이터 에이전트
-    │   ├── content_analyst.py # 파일 파싱 에이전트
-    │   ├── slide_architect.py # 슬라이드 설계 에이전트
-    │   └── ppt_builder_agent.py
-    ├── core/
-    │   ├── template_analyzer.py  # 템플릿 스펙 추출
-    │   ├── builder.py            # PPT 빌더 (디자인 보존 핵심)
-    │   └── parsers/
-    │       ├── excel_parser.py
-    │       ├── word_parser.py
-    │       └── pdf_parser.py
-    └── tests/
-        ├── create_sample.py
-        └── test_pipeline.py
-```
+**Q. 엑셀에 시트가 여러 개 있으면요?**  
+A. 시트별로 슬라이드 섹션이 만들어집니다.
 
-## 슬라이드 유형
+**Q. 인터넷이 없어도 되나요?**  
+A. AI 기능(슬라이드 설계) 때문에 인터넷이 필요해요.
 
-| 유형 | 설명 |
-|------|------|
-| `cover` | 표지 (제목 + 부제목) |
-| `content` | 일반 텍스트 슬라이드 |
-| `table` | 표 슬라이드 |
-| `image` | 이미지 위주 슬라이드 |
-| `chart` | 차트/그래프 슬라이드 |
-| `closing` | 마지막 슬라이드 (감사합니다/Q&A) |
+**Q. 데이터가 외부로 전송되나요?**  
+A. 슬라이드 구성을 결정할 때 Anthropic 서버로 내용 일부가 전송됩니다. 민감한 데이터는 주의하세요.
 
-## 라이선스
+---
 
-MIT
+## 문의
+
+문제가 생기면 이 페이지 상단의 **Issues** 탭에 남겨주세요.
